@@ -1,0 +1,100 @@
+<Window x:Class="BudgetBever.UI.Windows.TransactionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Transaction" Height="460" Width="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="Date:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+        <DatePicker x:Name="DatePicker" Grid.Row="0" Grid.Column="1" Margin="0,4"/>
+
+        <Label Content="Description:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+        <TextBox x:Name="DescriptionBox" Grid.Row="1" Grid.Column="1" Margin="0,4"/>
+
+        <Label Content="Type:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,4">
+            <RadioButton x:Name="DebitRadio" Content="Debit" IsChecked="True" Margin="0,0,16,0" VerticalAlignment="Center"/>
+            <RadioButton x:Name="CreditRadio" Content="Credit" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Label Content="Amount:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+        <TextBox x:Name="AmountBox" Grid.Row="3" Grid.Column="1" Margin="0,4" Text="0.00"/>
+
+        <Label Content="Tags (comma sep):" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center"/>
+        <TextBox x:Name="TagsBox" Grid.Row="4" Grid.Column="1" Margin="0,4"/>
+
+        <CheckBox x:Name="ClearedCheck" Content="Cleared" Grid.Row="5" Grid.Column="1"
+                  Margin="0,6" VerticalAlignment="Center"/>
+
+        <CheckBox x:Name="RecurringCheck" Content="Recurring" Grid.Row="6" Grid.Column="1"
+                  Margin="0,6" VerticalAlignment="Center"
+                  Checked="RecurringCheck_Checked" Unchecked="RecurringCheck_Unchecked"/>
+
+        <!-- Recurrence panel (collapsed by default) -->
+        <GroupBox x:Name="RecurrencePanel" Header="Recurrence" Grid.Row="7" Grid.Column="0"
+                  Grid.ColumnSpan="2" Margin="0,4" Visibility="Collapsed">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Content="Frequency:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox x:Name="FrequencyBox" Grid.Row="0" Grid.Column="1" Margin="0,4"
+                          SelectionChanged="FrequencyBox_SelectionChanged"/>
+
+                <Label x:Name="IntervalLabel" Content="Every N days/weeks:" Grid.Row="1" Grid.Column="0"
+                       VerticalAlignment="Center" Visibility="Collapsed"/>
+                <TextBox x:Name="IntervalBox" Grid.Row="1" Grid.Column="1" Margin="0,4"
+                         Visibility="Collapsed" Text="1"/>
+
+                <Label x:Name="DayOfMonthLabel" Content="Day of month:" Grid.Row="2" Grid.Column="0"
+                       VerticalAlignment="Center" Visibility="Collapsed"/>
+                <TextBox x:Name="DayOfMonthBox" Grid.Row="2" Grid.Column="1" Margin="0,4"
+                         Visibility="Collapsed" Text="1"/>
+
+                <CheckBox x:Name="UseAverageCheck" Content="Use average amount" Grid.Row="3" Grid.Column="0"
+                          Grid.ColumnSpan="2" Margin="0,4"
+                          Checked="UseAverageCheck_Checked" Unchecked="UseAverageCheck_Unchecked"/>
+            </Grid>
+        </GroupBox>
+
+        <StackPanel x:Name="AverageLookbackPanel" Grid.Row="8" Grid.Column="0"
+                    Grid.ColumnSpan="2" Orientation="Horizontal"
+                    Margin="8,0,0,4" Visibility="Collapsed">
+            <Label Content="Average last N occurrences:"/>
+            <TextBox x:Name="LookbackBox" Width="60" Text="3"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2"
+                    Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="70" Margin="4,0" Click="OK_Click" IsDefault="True"/>
+            <Button Content="Cancel" Width="70" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
