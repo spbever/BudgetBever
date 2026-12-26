@@ -81,7 +81,7 @@
                         </Style>
                     </DataGridTextColumn.ElementStyle>
                 </DataGridTextColumn>
-                <DataGridCheckBoxColumn Header="Clr" Binding="{Binding IsCleared}" Width="40"/>
+                <DataGridCheckBoxColumn Header="Clr" Binding="{Binding IsCleared, Mode=OneWay}" Width="40" IsReadOnly="True"/>
                 <DataGridTextColumn Header="Recurring" Binding="{Binding RecurringDisplay}" Width="80"/>
                 <DataGridTextColumn Header="Balance" Binding="{Binding RunningBalance, StringFormat=C}" Width="100">
                     <DataGridTextColumn.ElementStyle>
