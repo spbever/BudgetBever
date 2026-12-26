@@ -7,6 +7,8 @@ namespace BudgetBever.UI.Windows;
 public partial class TransactionDialog : Window
 {
     private readonly int _accountId;
+    private int _existingId;
+    private int? _existingParentId;
 
     public Transaction? Result { get; private set; }
     public IEnumerable<string> TagNames { get; private set; } = [];
@@ -16,9 +18,7 @@ public partial class TransactionDialog : Window
         _accountId = accountId;
         InitializeComponent();
 
-        FrequencyBox.ItemsSource = Enum.GetValues<RecurrenceFrequency>()
-            .Where(f => f != RecurrenceFrequency.None)
-            .ToList();
+        FrequencyBox.ItemsSource = Enum.GetValues<RecurrenceFrequency>().ToList();
         FrequencyBox.SelectedIndex = 0;
 
         if (existing is not null)
@@ -31,6 +31,8 @@ public partial class TransactionDialog : Window
 
     private void Populate(Transaction t)
     {
+        _existingId = t.Id;
+        _existingParentId = t.ParentTransactionId;
         DatePicker.SelectedDate = t.Date;
         DescriptionBox.Text = t.Description;
         AmountBox.Text = Math.Abs(t.Amount).ToString("F2");
@@ -128,6 +130,8 @@ public partial class TransactionDialog : Window
 
         Result = new Transaction
         {
+            Id = _existingId,
+            ParentTransactionId = _existingParentId,
             AccountId = _accountId,
             Date = DatePicker.SelectedDate.Value,
             Description = DescriptionBox.Text.Trim(),

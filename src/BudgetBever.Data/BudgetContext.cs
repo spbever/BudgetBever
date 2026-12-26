@@ -37,5 +37,9 @@ public class BudgetContext : DbContext
         modelBuilder.Entity<Account>()
             .Property(a => a.StartingBalance)
             .HasColumnType("TEXT");
+
+        modelBuilder.Entity<Tag>()
+            .HasIndex(t => t.Name)
+            .IsUnique();
     }
 }

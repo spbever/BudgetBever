@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
 
 namespace BudgetBever.Data;
 
 public static class BudgetContextFactory
 {
-    private static string DbPath =>
+    public static string DbPath =>
         Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "BudgetBever",
@@ -19,7 +20,12 @@ public static class BudgetContextFactory
             .Options;
 
         var ctx = new BudgetContext(options);
-        ctx.Database.EnsureCreated();
+        ctx.Database.Migrate();
         return ctx;
     }
+}
+
+public class BudgetContextDesignTimeFactory : IDesignTimeDbContextFactory<BudgetContext>
+{
+    public BudgetContext CreateDbContext(string[] args) => BudgetContextFactory.Create();
 }

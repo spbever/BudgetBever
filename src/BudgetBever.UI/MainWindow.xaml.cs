@@ -16,18 +16,19 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        _accountService = new AccountService(App.Db);
-        _transactionService = new TransactionService(App.Db);
+        _accountService = new AccountService(App.CreateContext);
+        _transactionService = new TransactionService(App.CreateContext);
         Loaded += async (_, _) => await LoadAccountsAsync();
     }
 
     private async Task LoadAccountsAsync()
     {
+        var previousId = _currentAccount?.Id;
         var accounts = await _accountService.GetAllAsync();
         AccountSelector.ItemsSource = accounts;
-        if (accounts.Count > 0)
-            AccountSelector.SelectedIndex = 0;
-        else
+        var toSelect = accounts.FirstOrDefault(a => a.Id == previousId) ?? accounts.FirstOrDefault();
+        AccountSelector.SelectedItem = toSelect;
+        if (toSelect is null)
             await PromptCreateFirstAccountAsync();
     }
 
